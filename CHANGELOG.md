@@ -1,6 +1,36 @@
 # Изменения
 
-## 2.2.0 (текущая)
+## 2.2.1 (текущая)
+
+### Восстановлено
+
+Стандартная библиотека снова совпадает с оригиналом `uniland`: возвращены
+17 функций, выпавших при переносе на C.
+
+- Регулярные выражения: `regex_match`, `regex_findall`, `regex_replace`
+  (семантика Python `re`).
+- Архивы: `zip`, `unzip`, `zip_list` (Python `zipfile`/`shutil`).
+- base64: `base64_encode`, `base64_decode`, `read_base64`, `write_base64`.
+- Файлы: `copy_file`, `rename_file`, `file_info`.
+- Система: `system` (возвращает `{stdout, stderr, returncode}`), `open_file`,
+  `open_url`.
+- Числа: `random_int(a, b)`.
+
+Нативные реализации — `src/stdx.c` (base64, файлы, `file_info`, `random_int`,
+открытие в системе). `regex_*`, `zip`/`unzip`/`zip_list` и `system` идут через
+существующий Python-мост, поэтому их семантика совпадает с эталонной
+реализацией один в один; нужен Python в `PATH`.
+
+### Тесты и документация
+
+- `tests/stdlib_restored.uni` и эталон `tests/stdlib_restored.out.txt`:
+  base64, регулярные выражения, `file_info`/`copy_file`/`rename_file`,
+  zip/unzip, `system`.
+- `tests/stdlib_restored.uni` добавлен в `tools/run_all.py`.
+- `docs/stdlib.md`: разделы про регулярные выражения, base64, архивы,
+  открытие файлов/ссылок и `system`, дополнены таблицы математики и файлов.
+
+## 2.2.0
 
 ### Новое
 

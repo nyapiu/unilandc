@@ -99,7 +99,7 @@ print(people[0].name)
 ## Математика
 
 `abs(x)`, `round(x)`, `round(x, digits)`, `floor(x)`, `ceil(x)`, `sqrt(x)`,
-`pow(x, y)`, `min(...)`, `max(...)`, `random()`, `random(a, b)`.
+`pow(x, y)`, `min(...)`, `max(...)`, `random()`, `random(a, b)`, `random_int(a, b)`.
 
 `random()` — дробное `[0, 1)`, `random(a, b)` — целое в диапазоне включая границы.
 Целые числа произвольной точности: `2^100` считается точно.
@@ -111,6 +111,52 @@ print(people[0].name)
 | `parse_json(s)` | строка → значение |
 | `stringify_json(v)` | значение → компактная строка |
 | `stringify_json(v, indent)` | с отступами (например, `2`) |
+
+## Регулярные выражения
+
+Семантика — Python `re`, вызовы выполняются через Python-мост (нужен Python в `PATH`).
+
+| Вызов | Что делает |
+| --- | --- |
+| `regex_match(pattern, text)` | `true`, если шаблон найден где-либо в строке (`re.search`) |
+| `regex_findall(pattern, text)` | массив всех совпадений (`re.findall`) |
+| `regex_replace(pattern, text, repl)` | заменяет все совпадения (`re.sub`) |
+
+```uni
+print(regex_match("[0-9]+", "дом 12"))            # true
+print(join(regex_findall("[0-9]+", "12 и 7"), "|"))  # 12|7
+print(regex_replace("[0-9]+", "дом 12", "N"))     # дом N
+```
+
+## base64
+
+| Вызов | Что делает |
+| --- | --- |
+| `base64_encode(text)` | строка → base64 |
+| `base64_decode(b64)` | base64 → строка UTF-8; на битых данных — ошибка |
+| `read_base64(path)` | любой файл (в том числе двоичный) → base64 |
+| `write_base64(path, b64)` | base64 → двоичный файл |
+
+## Архивы
+
+Семантика — Python `zipfile`/`shutil`, работают через Python-мост.
+
+| Вызов | Что делает |
+| --- | --- |
+| `zip(src, out_zip)` | упаковывает файл, папку или массив путей в zip (deflate) |
+| `unzip(archive, dest_dir)` | распаковывает zip/tar/gztar и другие форматы `shutil` |
+| `zip_list(archive)` | массив имён файлов внутри архива |
+
+## Открытие и команды
+
+| Вызов | Что делает |
+| --- | --- |
+| `open_file(path)` | открывает файл в системном приложении |
+| `open_url(url)` | открывает ссылку в браузере |
+| `system(command)` | выполняет команду через shell; возвращает `{stdout, stderr, returncode}` |
+
+`system()` идёт через Python-мост (`subprocess.run(..., shell=True)`), поэтому
+отдельно приходят stdout, stderr и код возврата.
 
 ## Время
 
@@ -134,6 +180,9 @@ print(people[0].name)
 | `delete_file(path)` | удаляет файл |
 | `list_dir(path)` | массив имён в папке |
 | `create_dir(path)` | создаёт папку (вместе с родителями) |
+| `copy_file(src, dst)` | копирует файл |
+| `rename_file(src, dst)` | переименовывает или переносит файл |
+| `file_info(path)` | объект `{size, is_dir, is_file, modified}`; нет пути — ошибка |
 
 ## HTTP
 

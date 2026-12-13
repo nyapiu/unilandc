@@ -268,6 +268,7 @@ void go_bridge_close(void);
 extern Interp g_it;
 void env_define_public(Env *e, const char *name, Value v, int is_const);
 void std_install(Env *env);
+void stdx_install(Env *env);
 void c_install(Env *env);
 void http_install(Env *env);
 void gui_install(Env *env);

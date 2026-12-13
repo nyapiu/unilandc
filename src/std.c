@@ -1,4 +1,4 @@
-
+﻿
 #define NOMINMAX
 #define WIN32_LEAN_AND_MEAN
 #include "uniland.h"
@@ -1938,4 +1938,5 @@ void std_install(Env *env) {
     gui_install(env);
     c_install(env);
     http_install(env);
+    stdx_install(env);
 }

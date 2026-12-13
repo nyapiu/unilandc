@@ -1,0 +1,13 @@
+0L/RgNC40LLQtdGC
+привет
+true
+12|7
+дом N, кв N
+5
+AAECYmluYXJ5
+true false 9
+true
+true
+tmp_restored.bin
+true
+0 hi

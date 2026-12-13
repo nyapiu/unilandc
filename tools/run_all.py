@@ -29,6 +29,7 @@ VM_SCRIPTS = [
 EXAMPLES = [
     ("stdlib_demo.uni", "stdlib_demo.out.txt"),
     ("vm_smoke.uni", "vm_smoke.out.txt"),
+    ("stdlib_restored.uni", "stdlib_restored.out.txt"),
 ]
 
 
